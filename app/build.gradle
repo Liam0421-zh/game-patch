@@ -9,11 +9,11 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId "app.cloudgame.web"
+        applicationId "app.cloudgame.web.fixed"
         minSdk 26
         targetSdk 35
-        versionCode 94
-        versionName "v0.9.4"
+        versionCode 95
+        versionName "v0.9.5-fixed"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
