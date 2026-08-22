@@ -89,6 +89,7 @@ public class GameView extends WebView {
         webSettings.setDatabaseEnabled(true);
         webSettings.setJavaScriptCanOpenWindowsAutomatically(true);
         webSettings.setSupportMultipleWindows(true);
+        webSettings.setMediaPlaybackRequiresUserGesture(false);
 
         setDesktopMode(true);
         setWebViewClient(new GameWebViewClient());
