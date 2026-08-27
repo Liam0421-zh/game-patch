@@ -1,0 +1,90 @@
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  SPDX-FileCopyrightText: 2018-2020, 2022-2023, 2025-2026 Soren Stoutner <soren@stoutner.com>
+
+  This file is part of Privacy Browser Android <https://www.stoutner.com/privacy-browser-android/>.
+
+  This program is free software: you can redistribute it and/or modify it under
+  the terms of the GNU General Public License as published by the Free Software
+  Foundation, either version 3 of the License, or (at your option) any later
+  version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT
+  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+  FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more
+  details.
+
+  You should have received a copy of the GNU General Public License along with
+  this program.  If not, see <https://www.gnu.org/licenses/>. -->
+
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Requests</title>
+
+        <link rel="stylesheet" href="../css/theme.css">
+
+        <!-- Setting the color scheme instructs the WebView to respect `prefers-color-scheme` @media CSS. -->
+        <meta name="color-scheme" content="light dark">
+    </head>
+
+    <body>
+        <h3><svg class="header"><use href="../shared_images/local_activity.svg#icon"/></svg> Запросы ресурсов</h3>
+
+        <p>При загрузке веб-страницы обычно выполняется множество дополнительных запросов на ресурсы: CSS, JavaScript, изображения и другие файлы.
+            Информацию об этих запросах можно посмотреть в разделе «Активность запросов».
+            В навигационном меню есть ссылка на активность запросов, а также отображается количество заблокированных запросов.
+            При нажатии на любой запрос отображаются подробные сведения: почему он был разрешен или заблокирован.</p>
+
+        <img class="center222" src="images/request_details.png" alt="Сведения о запросе"/>
+
+        <p>Перед загрузкой ресурса веб-страницы он проверяется по включенным спискам фильтров в следующем порядке:</p>
+
+        <ol>
+            <li>Блокировать все сторонние запросы</li>
+            <li>UltraPrivacy</li>
+            <li>UltraList</li>
+            <li>EasyPrivacy</li>
+            <li>EasyList</li>
+            <li>Fanboy’s Annoyance List</li>
+        </ol>
+
+        <p>Все списки, кроме первого, основаны на <a href="https://adblockplus.org/filters">синтаксисе Adblock</a>.
+            <a href="https://www.stoutner.com/privacy-browser-android/filter-lists/ultraprivacy/">UltraPrivacy</a> и <a href="https://www.stoutner.com/privacy-browser-android/filter-lists/ultralist/">UltraList</a>
+            поддерживаются разработчиком Stoutner. Последние три списка взяты из проекта <a href="https://easylist.to/">EasyList</a>.</p>
+
+        <p>Исходные записи списков фильтров обрабатываются и распределяются по шести вложенным спискам:</p>
+
+        <ol>
+            <li>Основной список разрешений (Main Allow List)</li>
+            <li>Начальный список разрешенных доменов (Initial Domain Allow List)</li>
+            <li>Список разрешений по регулярным выражениям (Regular Expression Allow List)</li>
+            <li>Основной список блокировок (Main Block List)</li>
+            <li>Начальный список блокируемых доменов (Initial Domain Block List)</li>
+            <li>Список блокировок по регулярным выражениям (Regular Expression Block List)</li>
+        </ol>
+
+        <p>Списки «Начальный домен» проверяют совпадение с началом домена — это очень распространенный случай,
+            и выделение их в отдельный подсписок позволяет существенно ускорить проверку (экономия процессорного времени).
+            Списки регулярных выражений используют стандартный <a href="https://ru.wikipedia.org/wiki/Регулярное_выражение">синтаксис регулярных выражений</a>.</p>
+
+        <p>Содержимое списков фильтров можно посмотреть, выбрав пункт «Списки фильтров» в меню переполнения (три точки в правом верхнем углу) экрана «Активность запросов».</p>
+
+        <img class="center222" src="images/filter_list_entry.png" alt="Filter List Entry"/>
+
+        <p>Из-за ограничений Android WebView Privacy Browser использует упрощенную интерпретацию синтаксиса Adblock.
+            Более подробное описание обработки записей фильтров доступно на странице <a href="https://www.stoutner.com/privacy-browser-android/filter-lists/">stoutner.com</a>.</p>
+
+
+        <h3><svg class="header"><use href="../shared_images/local_activity.svg#icon"/></svg> Запросы в локальной сети</h3>
+
+        <p>Начиная с Android 17 (API 37), WebView в Android не может отправлять запросы к устройствам в локальной сети (LAN), если не предоставлено разрешение
+            <a href="https://developer.android.com/reference/android/Manifest.permission.html#ACCESS_LOCAL_NETWORK">«Устройства поблизости»</a>.
+            Это опасное разрешение, которое пользователь должен включить явным образом.
+            К устройствам в локальной сети относится все, что находится в той же подсети, что и Privacy Browser, например веб-интерфейс беспроводного роутера.
+            Privacy Browser не запрашивает это разрешение, и пользователям не нужно его включать, если они хотят просто просматривать интернет.
+            Пользователи, которым нужна возможность загружать веб-страницы из локальной сети, могут предоставить это разрешение для Privacy Browser в настройках ОС.</p>
+
+        <img class="center224" src="images/nearby_devices.png" alt="Разрешение Устройства поблизости"/>
+    </body>
+</html>

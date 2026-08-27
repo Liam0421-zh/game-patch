@@ -1,0 +1,91 @@
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  SPDX-FileCopyrightText: 2018-2020, 2022-2023, 2025-2026 Soren Stoutner <soren@stoutner.com>
+
+  Translation 2019, 2026 Bernhard G. Keller.  Copyright assigned to Soren Stoutner <soren@stoutner.com>.
+
+  This file is part of Privacy Browser Android <https://www.stoutner.com/privacy-browser-android/>.
+
+  This program is free software: you can redistribute it and/or modify it under
+  the terms of the GNU General Public License as published by the Free Software
+  Foundation, either version 3 of the License, or (at your option) any later
+  version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT
+  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+  FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more
+  details.
+
+  You should have received a copy of the GNU General Public License along with
+  this program.  If not, see <https://www.gnu.org/licenses/>. -->
+
+<html lang="de">
+    <head>
+        <meta charset="UTF-8">
+        <title>Requests</title>
+
+        <link rel="stylesheet" href="../css/theme.css">
+
+        <!-- Setting the color scheme instructs the WebView to respect `prefers-color-scheme` @media CSS. -->
+        <meta name="color-scheme" content="light dark">
+    </head>
+
+    <body>
+        <h3><svg class="header"><use href="../shared_images/local_activity.svg#icon"/></svg> Resourcen-Zugriffe</h3>
+
+        <p>Wenn eine URL geladen wird, wird üblicherweise eine Menge Anfragen für mit der Seite verbundene Ressourcen wie Bilder, CSS-, JavaScript- und andere Dateien an den betreffenden Webserver gestellt.
+            Details dazu können in der Ansicht "Zugriffe" betrachtet werden, welche über das Navigations-Menü links erreicht werden kann.
+            In dieser Ansicht wird auch dargestellt, wie viele (und welche) Anfragen geblockt wurden.
+            Durch Antippen der betreffenden Anfragen können weitere Details dazu angezeigt werden, die zeigen, warum die Anfrage erlaubt oder blockiert wurde.</p>
+
+        <img class="center222" src="images/request_details.png" alt="Anfrage-Detailsc"/>
+
+        <p>Bevor eine Webseite eine Ressource lädt, wird diese in folgender Reihenfolge gegen die aktivierten Filterlisten geprüft:</p>
+
+        <ol>
+            <li>Alle Drittanbieter-Anfragen blockieren</li>
+            <li>UltraPrivacy</li>
+            <li>UltraList</li>
+            <li>EasyPrivacy</li>
+            <li>EasyList</li>
+            <li>Fanboy’s Annoyance List</li>
+        </ol>
+
+        <p>Alle diese Listen mit Ausnahme der ersten basieren auf der <a href="https://adblockplus.org/filters">Adblock-Syntax</a>.
+            <a href="https://www.stoutner.com/privacy-browser-android/filter-lists/ultraprivacy/">UltraPrivacy</a> und <a href="https://www.stoutner.com/privacy-browser-android/filter-lists/ultralist/">UltraList</a>
+            werden von Stoutner betreut. Die letzten drei Listen entstammen dem <a href="https://easylist.to/">EasyList-Projekt</a>.</p>
+
+        <p>Die Roh-Einträge der Filterlisten werden in 6 Unterlisten verarbeitet.</p>
+
+        <ol>
+            <li>Haupt-Erlaubt-Liste</li>
+            <li>Anfangs-Domain-Erlaubt-Liste</li>
+            <li>Erlaubt-Liste regulärer Eindrücke</li>
+            <li>Haupt-Blockier-Liste</li>
+            <li>Anfangs-Domain-Blockier-Liste</li>
+            <li>Blockier-Liste regulärer Eindrücke</li>
+        </ol>
+
+        <p>Anfangs-Domain-Listen prüfen gegen den Anfang der Domain. Diese sind sehr gebräuchlich und die Verwendung in deren Unterlisten erlaubt eine CPU-effiziente Prüfung von Ressoucren-Anfragen.
+            Listen regulärer Eindrücke folgen der <a href="https://en.wikipedia.org/wiki/Regular_expression">Syntax regulärer Eindrücke</a>.</p>
+
+        <p>Die Inhalte der Filterlisten können durch Auswahl von <code>Filter-Listen</code> im Options-Menü (drei Punkte in der oberen rechten Ecke) der Anfragen-Anzeige begutachtet werden.</p>
+
+        <img class="center222" src="images/filter_list_entry.png" alt="Filter List Entry"/>
+
+        <p>Aufrgrund der Einschränkungen in Androids WebView nutzt Privacy Browser eine vereinfachte Implementierung der Adblock-Syntax.
+            Eine detailiertere Beschreibung, wie die Filterlisten-Einträge verarbeitet werden, ist unter <a href="https://www.stoutner.com/privacy-browser-android/filter-lists/">stoutner.com</a> verfügbar.</p>
+
+
+        <h3><svg class="header"><use href="../shared_images/local_activity.svg#icon"/></svg> Lokale Netzwerk-Anfragen</h3>
+
+        <p>Seit Android 17 (API 37), kann Android’s WebView keine Anfragen an Geräte im LAN (Local Area Network) senden, sofern dafür nicht die Berechtigung
+            <a href="https://developer.android.com/reference/android/Manifest.permission.html#ACCESS_LOCAL_NETWORK">Geräte in der Nähe (Nearby Devices)</a> gewährt wurde.
+            Dies ist eine gefährliche Berechtigung, welche vom Benutzer explizit aktiviert werden muss.
+            Geräte im LAN beinhalten Alles im selben Subnet, in dem sich auch Privacy Browser befindet, wie z.B. das Web-Interface eines WLAN-Routers.
+            Privacy Browser fordert diese Berechtigung nicht ein und es ist nicht notwendig, sie zu aktivieren, um lediglich das allgemeinen Internet zu nutzen.
+            Benutzer, die Web-Seiten im LAN nutzen wollen, können diese Berechtigung in den Betriebssystem-Einstellungen von Privacy Browsergewähren.</p>
+
+        <img class="center224" src="images/nearby_devices.png" alt="Berechtigung für Geräte in der Nähe"/>
+    </body>
+</html>

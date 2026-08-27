@@ -1,0 +1,92 @@
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  SPDX-FileCopyrightText: 2018-2020, 2022-2023, 2025-2026 Soren Stoutner <soren@stoutner.com>
+
+  Translation 2018, 2023, 2026 Francesco Buratti.  Copyright assigned to Soren Stoutner <soren@stoutner.com>.
+
+  This file is part of Privacy Browser Android <https://www.stoutner.com/privacy-browser-android/>.
+
+  This program is free software: you can redistribute it and/or modify it under
+  the terms of the GNU General Public License as published by the Free Software
+  Foundation, either version 3 of the License, or (at your option) any later
+  version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT
+  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+  FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more
+  details.
+
+  You should have received a copy of the GNU General Public License along with
+  this program.  If not, see <https://www.gnu.org/licenses/>. -->
+
+<html lang="it">
+    <head>
+        <meta charset="UTF-8">
+        <title>Requests</title>
+
+        <link rel="stylesheet" href="../css/theme.css">
+
+        <!-- Setting the color scheme instructs the WebView to respect `prefers-color-scheme` @media CSS. -->
+        <meta name="color-scheme" content="light dark">
+    </head>
+
+    <body>
+        <h3><svg class="header"><use href="../shared_images/local_activity.svg#icon"/></svg> Richieste di Risorse</h3>
+
+        <p>Quando viene caricata un URL, generalmente effettua un certo numero di richieste di risorse per CCS, JavaScript, immagini, e altri files.
+            I dettagli relativi a queste richieste possono essere visualizzati nella scheda delle Richieste.
+            Il menù a cassetto ha un collegamento alla scheda delle richieste e mostra quante sono state bloccate.
+            Se si tocca una delle richieste in elenco vengono mostrati i dettagli sui motivi per cui è stata permessa o bloccata.</p>
+
+        <img class="center222" src="images/request_details.png" alt="Dettagli Richiesta"/>
+
+        <p>Prima che una pagina web carichi una risorsa, questa è confrontatac con la lista dei filtri abilitati secondo il seguente ordine:</p>
+
+        <ol>
+            <li>Blocca tutte le richieste di terze parti</li>
+            <li>UltraPrivacy</li>
+            <li>UltraList</li>
+            <li>EasyPrivacy</li>
+            <li>EasyList</li>
+            <li>Fanboy’s Annoyance List</li>
+        </ol>
+
+        <p>Tutte queste liste ad eccezione della prima sono basate sulla <a href="https://adblockplus.org/filters">sintassi Adblockc</a>.
+            <a href="https://www.stoutner.com/privacy-browser-android/filter-lists/ultraprivacy/">UltraPrivacy</a> e <a href="https://www.stoutner.com/privacy-browser-android/filter-lists/ultralist/">UltraList</a>
+            sono manutenute da Stoutner. Le ultime tre liste di filtri derivano dal <a href="https://easylist.to/">Progetto EasyList</a>.</p>
+
+        <p>TLe voci grezze delle liste dei filtri sono processate in 6 sotto-liste.</p>
+
+        <ol>
+            <li>Lista di Ammissione Principale</li>
+            <li>Lista Domini Inziali Ammessi</li>
+            <li>Lista Espressioni Regolari Ammesse</li>
+            <li>Lista di Blocco Principale</li>
+            <li>Lista di Blocco Domini Iniziali</li>
+            <li>Lista di Blocco Espressioni Regolari</li>
+        </ol>
+
+        <p>La lista dei domini iniziali effettua il controllo sulla parte inziale del dominio.
+            Questi sono molto comuni e il posizionarli nelle loro sott-liste permette una verifica più efficiente per la CPU della richiesta di risorse.
+            La liste delle espressioni regolari segue la <a href="https://en.wikipedia.org/wiki/Regular_expression">sintassi delle espressioni regolari</a>.</p>
+
+        <p>I contenuti delle liste dei filtri può essere visualizzato selezionando <code>Lista dei filtri</code> dal menu delle opzioni (i trec punti nell'angolo in alto a destra) della scheda richieste.</p>
+
+        <img class="center222" src="images/filter_list_entry.png" alt="Filter List Entry"/>
+
+        <p>A causa delle limitazioni di Android’s WebView, Privacy Browser implementa una versione semplificata della sintassi Adblock.
+            Una descrizione più dettagliata di come le liste dei filtri sono processate è disponibile su <a href="https://www.stoutner.com/privacy-browser-android/filter-lists/">stoutner.com</a>.</p>
+
+
+        <h3><svg class="header"><use href="../shared_images/local_activity.svg#icon"/></svg> Richieste LAN</h3>
+
+        <p>A partire da Android 17 (API 37), la webview di Android non può inviare richieste a dispositivi sulla LAN (Local Area Network) a meno che l'autorizzazione
+            <a href="https://developer.android.com/reference/android/Manifest.permission.html#ACCESS_LOCAL_NETWORK">Dispositivi nelle vicinanze</a> non sia stata garantita.
+            Si tratta di una autorizzazione pericolosa che deve essere abilitata esplicitamente dall'utente.
+            I dispositivi presenti sulla LAN includono tutto ciò che è presente sulla stessa subnet di Privacy Browser, come l'interfaccia web di un router wireless.
+            Privacy Browser non chiede questa autorizzazione, e non c'è nessuna necessità per gli utenti di abilitarla se tutto ciò che fogliono fare è solo navigare su internet.
+            Gli utenti che vogliono essere in grado di caricare pagine web dalla LAN possono garantire questa autorizzazione nelle impostazioni del sistema operativo per Privacy Browser.</p>
+
+        <img class="center224" src="images/nearby_devices.png" alt="Nearby Devices Permission"/>
+    </body>
+</html>

@@ -1,0 +1,14 @@
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+/.kotlin
+/projectFilesBackup
+
+# Built APK files.
+*.apk
+
+# IntelliJ config files.
+*.iml
